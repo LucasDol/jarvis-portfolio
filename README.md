@@ -87,3 +87,7 @@ Assistente comum responde e esquece. O Jarvis lembra, executa, testa e prova. Co
 E tudo isso rodando com modelo gratuito com rotação entre modelos gratuitos, quando o limite de um acaba pula para outro. Não é projeto que só funciona pagando API cara, é sistema pensado para custar nada e continuar de pé.
 
 Por trás, dois fluxos no n8n mantêm tudo andando: um é o relógio dos agentes, disparando cada um no seu horário e despachando tarefa da fila, o outro recebe a mensagem do WhatsApp e entrega para a Robin processar e salvar. Sem isso, agente só trabalha quando eu lembro de chamar.
+
+## Dificuldade que eu tive
+
+O difícil não foi fazer agente responder, foi fazer ele não mentir que fez. No começo tarefa era confirmada sem salvar, correção minha era esquecida na semana seguinte e erro de limite de modelo virava tentativa infinita queimando quota. Resolvi confirmando só com ID salvo, correção virando regra depois de revisão e freio de duas tentativas. Também já quebrei o sistema trocando memória sem teste, por isso hoje tem teste rodando antes de entregar.
